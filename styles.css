@@ -475,3 +475,16 @@
 .buy-inline{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 18px; margin:22px 0 8px; padding:18px 20px; background:var(--mist); border:1px solid var(--line); border-radius:12px;}
 .buy-inline span{font-size:13.5px; opacity:.8;}
 @media (max-width:600px){.buy-strip-btn,.buy-inline .btn{width:100%; justify-content:center;}}
+
+/* Mobile menu (opened by nav.js) */
+.menu-toggle span{transition:transform .2s ease, opacity .2s ease;}
+@media (max-width:980px){
+  .menu-toggle{min-width:44px; min-height:44px; align-items:center; justify-content:center; padding:8px;}
+  header.nav-open nav.links{display:flex; flex-direction:column; align-items:stretch; gap:0; position:absolute; top:100%; left:0; right:0; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 14px 28px rgba(10,20,50,.14); padding:6px 24px 14px; max-height:calc(100vh - 80px); overflow-y:auto;}
+  header.nav-open nav.links a{padding:14px 2px; font-size:16px; border-bottom:1px solid var(--line);}
+  header.nav-open nav.links a:last-child{border-bottom:0;}
+  header.nav-open .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  header.nav-open .menu-toggle span:nth-child(2){opacity:0;}
+  header.nav-open .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+}
+@media (prefers-reduced-motion:reduce){.menu-toggle span{transition:none;}}
