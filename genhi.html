@@ -66,10 +66,11 @@
 <div class="page-hero">
   <div class="wrap">
     <div class="crumb"><a href="/">Home</a> / <a href="saas.html">SaaS</a> / GenHi</div>
+    <img src="genhi-logo.png" alt="GenHi" width="485" height="140" style="height:48px; width:auto; margin-bottom:18px; display:block;">
     <div class="soon-tag" style="margin-bottom:14px;">Early access</div>
     <h1>GenHi: new-hire onboarding for small teams</h1>
     <p>Send each new hire one private link. They finish their checklist and acknowledge your policies. You see who has done what.</p>
-    <p style="margin-top:20px;"><a href="#early-access" class="btn btn-gold">Request early access</a></p>
+    <p style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;"><a href="#early-access" class="btn btn-gold">Request early access</a><a href="#brochure" class="btn btn-outline">Download the brochure</a></p>
   </div>
 </div>
 
@@ -110,6 +111,67 @@
     </div>
     <p style="margin-top:24px; text-align:center; color:var(--slate-light); font-size:13px;">GenHi is in early access and billing is not set up yet, so no payment is taken today. Prices may change before launch. Request early access below to be told when plans open.</p>
     <p style="text-align:center; margin-top:16px;"><a href="#early-access" class="btn btn-gold">Request early access</a></p>
+  </div>
+</section>
+
+<section id="brochure" style="background:var(--mist);">
+  <div class="wrap">
+    <div style="max-width:680px; margin:0 auto;">
+      <div class="section-head" style="margin-bottom:24px;"><h2>Download the GenHi brochure</h2></div>
+      <p style="color:var(--slate); margin-bottom:24px;">See what GenHi is, why small teams use it, and how it works step by step, with screenshots. Enter your details and the download link will appear. We use them to reply about GenHi. See our <a href="privacy-policy.html" style="color:var(--navy-800); font-weight:600;">Privacy Policy</a>.</p>
+      <div class="contact-form">
+        <div id="br-success" style="display:none; text-align:center; padding:32px 20px;">
+          <div style="font-size:40px; margin-bottom:12px;">&#10003;</div>
+          <h3 style="color:var(--navy-950); margin-bottom:8px;">Thank you</h3>
+          <p style="color:var(--slate); font-size:14.5px; margin-bottom:18px;">Your brochure is ready.</p>
+          <a href="GenHi-brochure.pdf" class="btn btn-gold" download>Download the brochure (PDF)</a>
+        </div>
+        <div id="br-error" style="display:none; background:#FEECEC; border:1px solid #F5B5B5; border-radius:8px; padding:14px 16px; margin-bottom:16px; color:#9B1C1C; font-size:13.5px;">
+          Something went wrong. Please try again, or email us directly at marketing@grctrainingonline.com.
+        </div>
+        <form id="brochure-form" action="https://formspree.io/f/xeeynzzz" method="POST">
+          <input type="hidden" name="inquiry_type" value="GenHi brochure download">
+          <input type="hidden" name="_subject" value="GenHi brochure download">
+          <div class="form-row">
+            <div class="form-group"><label for="br-first_name">First Name</label><input id="br-first_name" type="text" name="first_name" required></div>
+            <div class="form-group"><label for="br-last_name">Last Name</label><input id="br-last_name" type="text" name="last_name" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="br-email">Work Email</label><input id="br-email" type="email" name="email" required></div>
+            <div class="form-group"><label for="br-company">Company</label><input id="br-company" type="text" name="company" required></div>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">Get the brochure</button>
+        </form>
+      </div>
+      <script>
+        const brForm = document.getElementById('brochure-form');
+        brForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const btn = brForm.querySelector('button[type="submit"]');
+          btn.disabled = true;
+          btn.textContent = 'Sending...';
+          document.getElementById('br-error').style.display = 'none';
+          fetch(brForm.action, {
+            method: 'POST',
+            body: new FormData(brForm),
+            headers: { 'Accept': 'application/json' }
+          }).then(function(response) {
+            if (response.ok) {
+              brForm.style.display = 'none';
+              document.getElementById('br-success').style.display = 'block';
+            } else {
+              document.getElementById('br-error').style.display = 'block';
+              btn.disabled = false;
+              btn.textContent = 'Get the brochure';
+            }
+          }).catch(function() {
+            document.getElementById('br-error').style.display = 'block';
+            btn.disabled = false;
+            btn.textContent = 'Get the brochure';
+          });
+        });
+      </script>
+    </div>
   </div>
 </section>
 
@@ -197,7 +259,7 @@
         <li><b>Sensitive information.</b> Please do not store Social Security numbers, bank details or other sensitive personal information in GenHi.</li>
         <li><b>Email reminders.</b> Email delivery depends on third parties. Messages can be delayed, blocked or filtered as spam, so please do not rely on reminders alone for deadlines.</li>
         <li><b>Provided as is.</b> During early access, GenHi is provided as is, without a promise that it will be uninterrupted or error-free. Please keep your own copies of anything important.</li>
-        <li><b>Your details.</b> Details sent through the early-access form are used to reply about GenHi. See our <a href="privacy-policy.html" style="color:var(--navy-800); font-weight:600;">Privacy Policy</a>.</li>
+        <li><b>Your details.</b> Details sent through the early-access and brochure forms are used to reply about GenHi. See our <a href="privacy-policy.html" style="color:var(--navy-800); font-weight:600;">Privacy Policy</a>.</li>
       </ul>
       <p style="margin-top:18px; color:var(--slate-light); font-size:12.5px;">GenHi is a product of Genial Software Solutions Inc.</p>
     </div>
